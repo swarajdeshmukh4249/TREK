@@ -16,6 +16,7 @@ const Trips = lazy(() => import('./pages/Trips'))
 const Profile = lazy(() => import('./pages/Profile'))
 const ControlRoom = lazy(() => import('./pages/ControlRoom'))
 const Analytics = lazy(() => import('./pages/Analytics'))
+const Lab = lazy(() => import('./pages/Lab'))
 const GuideHome = lazy(() => import('./pages/Guide').then((m) => ({ default: m.GuideHome })))
 const GuideBatch = lazy(() => import('./pages/Guide').then((m) => ({ default: m.GuideBatch })))
 const IncidentBoard = lazy(() => import('./pages/Incidents').then((m) => ({ default: m.IncidentBoard })))
@@ -69,6 +70,7 @@ export default function App() {
             <Route path="/incidents" element={<RequireRole roles={['admin']}><IncidentBoard /></RequireRole>} />
             <Route path="/incidents/:id" element={<RequireRole roles={['admin', 'rescuer']}><IncidentPage /></RequireRole>} />
             <Route path="/analytics" element={<RequireRole roles={['admin']}><Analytics /></RequireRole>} />
+            <Route path="/lab" element={<RequireRole roles={['admin']}><Lab /></RequireRole>} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AnimatePresence>

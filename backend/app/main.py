@@ -11,7 +11,7 @@ from .db import mongo, pool
 from .realtime import broadcaster
 from .workers import Workers
 from .errors import db_error_handler
-from .routers import analytics, auth, bookings, control, events, guide, incidents, me, public, reports, sim
+from .routers import analytics, auth, bookings, control, events, guide, incidents, lab, me, public, reports, sim
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -35,7 +35,7 @@ app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins, al
                    allow_methods=["*"], allow_headers=["*"])
 app.add_exception_handler(psycopg.Error, db_error_handler)
 
-for r in (auth, public, me, bookings, guide, reports, control, incidents, analytics, events, sim):
+for r in (auth, public, me, bookings, guide, reports, control, incidents, analytics, events, sim, lab):
     app.include_router(r.router)
 
 
