@@ -38,7 +38,7 @@ scripts/             Setup / reset helpers
 - [x] Part 1 — Repository scaffold + PostgreSQL schema
 - [x] Part 2 — SQL logic: functions, triggers, views, security
 - [x] Part 3 — MongoDB setup + seed data
-- [ ] Part 4 — Backend API
+- [x] Part 4 — Backend API
 - [ ] Part 5 — Risk engine, simulator, real-time alerts
 - [ ] Part 6 — Frontend
 - [ ] Part 7 — Docs, DB Lab, report
@@ -61,6 +61,16 @@ The seed creates 7 real treks, 9 rescue teams, ~150 users, 6 months of history
 batches, 60 trail reports and ~20,000 GPS/vitals readings. MongoDB design:
 [`docs/MONGODB_DESIGN.md`](docs/MONGODB_DESIGN.md).
 
+## Running the API
+
+```bash
+cd backend
+cp .env.example .env                     # optional: defaults work locally
+.venv/bin/uvicorn app.main:app --reload  # http://localhost:8000/docs
+```
+
+Endpoints and design: [`docs/API.md`](docs/API.md).
+
 ## Testing the database
 
 ```bash
@@ -72,3 +82,11 @@ hashing, booking rules (no profile, double booking, full batch, cancel and
 rebook), the guide double-booking EXCLUDE constraint, the generated risk band,
 overdue detection, SOS/dispatch/resolve, the audit log, column privileges and
 row-level security.
+
+API tests (rebuild the demo data first, then exercise every role's flows):
+
+```bash
+cd backend
+VIRTUAL_ENV=.venv uv pip install -r requirements-dev.txt
+.venv/bin/python -m pytest -q
+```
