@@ -31,9 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from seed_data import (ALLERGIES, CERTIFICATIONS, CITIES, CONDITIONS, FIRST_NAMES, LAST_NAMES,  # noqa: E402
                        REGIONS, RELATIONS, RESCUE_TEAMS, TRAIL_REPORTS, TREKS)
 
-PG_DSN = os.getenv("TG_PG_DSN", "dbname=trailguard")
-MONGO_URI = os.getenv("TG_MONGO_URI", "mongodb://localhost:27017")
-MONGO_DB = os.getenv("TG_MONGO_DB", "trailguard")
+PG_DSN = os.getenv("TG_SEED_PG_DSN", "dbname=trailguard")
+MONGO_URI = os.getenv("TG_SEED_MONGO_URI", "mongodb://localhost:27017")
+MONGO_DB = os.getenv("TG_SEED_MONGO_DB", "trailguard")
 DEMO_PASSWORD = "Trail@123"
 
 rng = random.Random(42)
