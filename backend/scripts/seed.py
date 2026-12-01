@@ -158,7 +158,7 @@ def seed_people(cur, teams):
 
     trekkers = []
     for i in range(140):
-        name = "Aditi Kulkarni" if i == 0 else person_name()
+        name = "Madhuri Karnik" if i == 0 else person_name()
         email = "trekker@trailguard.test" if i == 0 else \
             f"{name.lower().replace(' ', '.')}{i}@trailguard.test"
         uid = create_user(cur, name, email, "trekker")

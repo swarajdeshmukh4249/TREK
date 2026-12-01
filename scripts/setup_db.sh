@@ -9,7 +9,7 @@ SQL_DIR="$ROOT/database/postgres"
 
 if [[ "${1:-}" == "--reset" ]]; then
   echo "Dropping database $DB_NAME ..."
-  dropdb --if-exists "$DB_NAME"
+  dropdb --if-exists --force "$DB_NAME"   # --force closes open connections (e.g. a running API)
 fi
 
 if ! psql -lqt | cut -d'|' -f1 | grep -qw "$DB_NAME"; then

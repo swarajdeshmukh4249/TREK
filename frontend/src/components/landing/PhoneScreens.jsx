@@ -25,7 +25,7 @@ export function ScreenPick() {
   ]
   return (
     <div className="h-full bg-[#fbf7f2] px-4 pt-14">
-      <p className="text-[11px] font-semibold text-slate-400">Good morning, Aditi</p>
+      <p className="text-[11px] font-semibold text-slate-400">Good morning, Madhuri</p>
       <h4 className="text-xl font-bold">Find your trail</h4>
       <div className="mt-3 flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs text-slate-400 shadow-sm">
         <Search size={14} /> Search treks, regions…
@@ -62,9 +62,9 @@ export function ScreenProfile() {
       <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/40 to-transparent" />
       <Sheet className="top-36">
         <div className="flex items-center gap-3">
-          <div className="grid h-11 w-11 place-items-center rounded-full bg-violet-600 text-sm font-bold text-white">AK</div>
+          <div className="grid h-11 w-11 place-items-center rounded-full bg-violet-600 text-sm font-bold text-white">MK</div>
           <div>
-            <p className="text-sm font-bold">Aditi Kulkarni</p>
+            <p className="text-sm font-bold">Madhuri Karnik</p>
             <p className="text-[10px] text-slate-500">Kedarkantha · 4 Dec</p>
           </div>
           <span className="ml-auto rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">Ready</span>
@@ -78,7 +78,7 @@ export function ScreenProfile() {
           ))}
         </div>
         <p className="mt-4 text-[10px] font-bold uppercase tracking-wider text-slate-400">Emergency contacts</p>
-        {[['Sunita Kulkarni', 'Mother · primary'], ['Rahul Kulkarni', 'Brother']].map(([n, r], i) => (
+        {[['Sunita Karnik', 'Mother · primary'], ['Rahul Karnik', 'Brother']].map(([n, r], i) => (
           <motion.div key={n} {...stagger(i + 3)} className="mt-1.5 flex items-center gap-2 rounded-xl border border-slate-100 px-2.5 py-2">
             <div className="grid h-7 w-7 place-items-center rounded-full bg-sunrise-100 text-sunrise-600"><PhoneIcon size={12} /></div>
             <div><p className="text-[11px] font-semibold">{n}</p><p className="text-[9px] text-slate-500">{r}</p></div>

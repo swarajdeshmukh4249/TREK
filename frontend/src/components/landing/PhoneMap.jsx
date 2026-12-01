@@ -51,7 +51,7 @@ export default function PhoneMap({ mode = 'live', doneUpTo = 2, height = '100%' 
 
   const line = route.map((p) => [p.lat, p.lng])
   const walkers = mode === 'live'
-    ? [{ id: 'AK', t: 0.42 + t * 0.12, bg: '#7c3aed' }, { id: 'RP', t: 0.33 + t * 0.12, bg: '#0891b2' },
+    ? [{ id: 'MK', t: 0.42 + t * 0.12, bg: '#7c3aed' }, { id: 'RP', t: 0.33 + t * 0.12, bg: '#0891b2' },
        { id: 'SN', t: 0.5 + t * 0.12, ring: '#f59e0b', bg: '#db2777' }]
     : []
   const stranded = mode === 'rescue' ? [31.0462, 78.1873] : null

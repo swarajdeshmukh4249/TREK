@@ -46,12 +46,12 @@ export default function TrekShowcase({ treks }) {
 function Slide({ trek, index, progress, n }) {
   const center = n === 1 ? 0 : index / (n - 1)
   const range = [center - 1 / n, center, center + 1 / n]
-  const wordX = useTransform(progress, range, ['30%', '0%', '-30%'])
+  const wordX = useTransform(progress, range, ['12%', '0%', '-12%'])
   const photoScale = useTransform(progress, range, [0.82, 1, 0.82])
   const photoRotate = useTransform(progress, range, [3, 0, -3])
   const photo = TREK_PHOTO[trek.slug]
   const word = SHORT[trek.slug] ?? trek.name.toUpperCase()
-  const size = `min(16vw, ${Math.round(140 / word.length)}vw, 24vh)`
+  const size = `min(14vw, ${Math.round(118 / word.length)}vw, 20vh)`
 
   return (
     <div className="flex h-full w-screen shrink-0 flex-col items-center justify-center px-6 pt-28">
@@ -60,8 +60,8 @@ function Slide({ trek, index, progress, n }) {
         {word}
       </motion.h3>
       {/* the photo overlaps the lower half of the giant word, like a car parked in front of it */}
-      <motion.div style={{ scale: photoScale, rotate: photoRotate, marginTop: `calc(${size} * -0.42)` }}
-        className="relative z-10 aspect-[2/1] h-[40vh] max-w-[86vw] overflow-hidden rounded-[28px] shadow-[0_40px_70px_-28px_rgb(15_23_42/0.55)]">
+      <motion.div style={{ scale: photoScale, rotate: photoRotate, marginTop: `calc(${size} * -0.1)` }}
+        className="relative z-10 aspect-[2/1] h-[36vh] max-w-[86vw] overflow-hidden rounded-[28px] shadow-[0_40px_70px_-28px_rgb(15_23_42/0.55)]">
         {photo && <img src={photo.src} alt={photo.caption} className="h-full w-full object-cover" />}
         <div className="absolute left-4 top-4 flex gap-2">
           <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-bold capitalize text-slate-900 backdrop-blur">{trek.difficulty}</span>
