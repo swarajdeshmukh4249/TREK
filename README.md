@@ -36,7 +36,7 @@ scripts/             Setup / reset helpers
 ## Build progress
 
 - [x] Part 1 — Repository scaffold + PostgreSQL schema
-- [ ] Part 2 — SQL logic: functions, triggers, views, security
+- [x] Part 2 — SQL logic: functions, triggers, views, security
 - [ ] Part 3 — MongoDB setup + seed data
 - [ ] Part 4 — Backend API
 - [ ] Part 5 — Risk engine, simulator, real-time alerts
@@ -50,3 +50,15 @@ Requirements: PostgreSQL 15+, MongoDB 7+, Python 3.12, Node 20+.
 ```bash
 ./scripts/setup_db.sh      # creates the `trailguard` database and applies all SQL
 ```
+
+## Testing the database
+
+```bash
+psql -d trailguard -v ON_ERROR_STOP=1 -f database/postgres/tests/smoke_test.sql
+```
+
+The smoke test runs in one transaction and rolls back. It checks password
+hashing, booking rules (no profile, double booking, full batch, cancel and
+rebook), the guide double-booking EXCLUDE constraint, the generated risk band,
+overdue detection, SOS/dispatch/resolve, the audit log, column privileges and
+row-level security.
