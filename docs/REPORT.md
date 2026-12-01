@@ -33,7 +33,7 @@ flowchart LR
         E[Risk engine]
         M[Simulator]
     end
-    PG[(PostgreSQL<br/>18 tables, partitions,<br/>RLS, triggers)]
+    PG[(PostgreSQL<br/>19 tables, partitions,<br/>RLS, triggers)]
     MG[(MongoDB<br/>time-series, 2dsphere,<br/>validated docs)]
     W -- JSON over HTTPS --> R
     S -- Server-Sent Events --> W
@@ -49,7 +49,7 @@ flowchart LR
 | Layer | Technology | Responsibility |
 |---|---|---|
 | Website | React 19, Vite, Tailwind 4, Framer Motion, Leaflet, Recharts | 14 pages for 4 roles |
-| API | FastAPI, psycopg 3 (connection pool), pymongo, JWT | 50 endpoints, auth, error mapping |
+| API | FastAPI, psycopg 3 (connection pool), pymongo, JWT | 47 endpoints, auth, error mapping |
 | Relational store | PostgreSQL 15 | Source of truth for people, treks, bookings, incidents |
 | Document store | MongoDB 8 | Telemetry, trail reports, timelines, geo queries |
 | Workers | Python threads | Risk engine (10 s), simulator (5 s), batch lifecycle, MV refresh |
@@ -69,7 +69,7 @@ PostgreSQL owns every entity's identity; MongoDB documents reference those ids
 
 ## 5. Relational design
 - ER diagram: [ER_DIAGRAM.md](ER_DIAGRAM.md). Normalisation with functional dependencies: [NORMALIZATION.md](NORMALIZATION.md).
-- 18 tables + 19 monthly partitions, 9 enum types, 5 domains (`latitude`, `phone_no`, …).
+- 19 tables + 19 monthly partitions, 9 enum types, 5 domains (`latitude`, `phone_no`, …).
 - ISA hierarchy: `users` → `trekker_profiles` / `guides` / `rescuers`.
 - Vertical partitioning for privacy: `medical_info` is separate from `trekker_profiles`.
 - Hot/cold split: `trekker_status` (updated every few seconds) is separate from `bookings`.
