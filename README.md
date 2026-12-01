@@ -37,7 +37,7 @@ scripts/             Setup / reset helpers
 
 - [x] Part 1 — Repository scaffold + PostgreSQL schema
 - [x] Part 2 — SQL logic: functions, triggers, views, security
-- [ ] Part 3 — MongoDB setup + seed data
+- [x] Part 3 — MongoDB setup + seed data
 - [ ] Part 4 — Backend API
 - [ ] Part 5 — Risk engine, simulator, real-time alerts
 - [ ] Part 6 — Frontend
@@ -45,11 +45,21 @@ scripts/             Setup / reset helpers
 
 ## Quick start (so far)
 
-Requirements: PostgreSQL 15+, MongoDB 7+, Python 3.12, Node 20+.
+Requirements: PostgreSQL 15+, MongoDB 7+, Python 3.12, Node 20+, [uv](https://docs.astral.sh/uv/).
 
 ```bash
-./scripts/setup_db.sh      # creates the `trailguard` database and applies all SQL
+uv venv --python 3.12 backend/.venv
+VIRTUAL_ENV=backend/.venv uv pip install -r backend/requirements.txt
+./scripts/reset_all.sh     # rebuilds PostgreSQL + MongoDB and loads demo data (~15 s)
 ```
+
+Demo logins (password `Trail@123`): `admin@trailguard.test`, `guide@trailguard.test`,
+`rescue@trailguard.test`, `trekker@trailguard.test`.
+
+The seed creates 7 real treks, 9 rescue teams, ~150 users, 6 months of history
+(~8,000 check-ins, ~80 incidents), 4 batches on the trail right now, upcoming
+batches, 60 trail reports and ~20,000 GPS/vitals readings. MongoDB design:
+[`docs/MONGODB_DESIGN.md`](docs/MONGODB_DESIGN.md).
 
 ## Testing the database
 
