@@ -39,7 +39,7 @@ scripts/             Setup / reset helpers
 - [x] Part 2 — SQL logic: functions, triggers, views, security
 - [x] Part 3 — MongoDB setup + seed data
 - [x] Part 4 — Backend API
-- [ ] Part 5 — Risk engine, simulator, real-time alerts
+- [x] Part 5 — Risk engine, simulator, real-time alerts
 - [ ] Part 6 — Frontend
 - [ ] Part 7 — Docs, DB Lab, report
 
@@ -70,6 +70,13 @@ cp .env.example .env                     # optional: defaults work locally
 ```
 
 Endpoints and design: [`docs/API.md`](docs/API.md).
+
+Starting the API also starts the **simulator** (moves the 36 demo trekkers),
+the **risk engine** (scores everyone every 10 s and opens incidents) and the
+**real-time stream** (PostgreSQL LISTEN/NOTIFY → Server-Sent Events). The live
+batches are created relative to the time you seed, so run
+`./scripts/reset_all.sh` shortly before a demo. Details:
+[`docs/RISK_ENGINE.md`](docs/RISK_ENGINE.md).
 
 ## Testing the database
 

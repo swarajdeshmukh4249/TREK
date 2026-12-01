@@ -135,7 +135,7 @@ LANGUAGE plpgsql AS $$
 BEGIN
     PERFORM pg_notify('tg_events', json_build_object(
         'kind', 'incident', 'action', 'status_changed', 'incident_id', NEW.incident_id,
-        'from', OLD.status, 'to', NEW.status)::text);
+        'booking_id', NEW.booking_id, 'from', OLD.status, 'to', NEW.status)::text);
     RETURN NULL;
 END $$;
 
@@ -147,8 +147,8 @@ CREATE FUNCTION trg_alert_created() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
     PERFORM pg_notify('tg_events', json_build_object(
-        'kind', 'alert', 'alert_id', NEW.alert_id, 'severity', NEW.severity,
-        'title', NEW.title)::text);
+        'kind', 'alert', 'alert_id', NEW.alert_id, 'booking_id', NEW.booking_id,
+        'incident_id', NEW.incident_id, 'severity', NEW.severity, 'title', NEW.title)::text);
     RETURN NULL;
 END $$;
 

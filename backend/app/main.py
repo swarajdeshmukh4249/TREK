@@ -8,8 +8,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
 from .db import mongo, pool
+from .realtime import broadcaster
+from .workers import Workers
 from .errors import db_error_handler
-from .routers import analytics, auth, bookings, control, guide, incidents, me, public, reports
+from .routers import analytics, auth, bookings, control, events, guide, incidents, me, public, reports, sim
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -17,7 +19,12 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     pool.open(wait=True)
+    broadcaster.start(get_settings().pg_dsn)
+    workers = Workers()
+    workers.start()
     yield
+    workers.shutdown()
+    await broadcaster.stop()
     pool.close()
 
 
@@ -28,7 +35,7 @@ app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins, al
                    allow_methods=["*"], allow_headers=["*"])
 app.add_exception_handler(psycopg.Error, db_error_handler)
 
-for r in (auth, public, me, bookings, guide, reports, control, incidents, analytics):
+for r in (auth, public, me, bookings, guide, reports, control, incidents, analytics, events, sim):
     app.include_router(r.router)
 
 

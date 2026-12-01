@@ -9,6 +9,10 @@ from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# Tests drive the engine/simulator explicitly; don't start the background loops.
+os.environ.setdefault("TG_RUN_ENGINE", "false")
+os.environ.setdefault("TG_RUN_SIMULATOR", "false")
+
 
 @pytest.fixture(scope="session", autouse=True)
 def fresh_database():

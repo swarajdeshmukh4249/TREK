@@ -19,6 +19,17 @@ class Settings(BaseSettings):
     jwt_hours: int = 12
     cors_origins: list[str] = ["http://localhost:5173"]
 
+    # Background workers
+    run_engine: bool = True          # risk engine + batch lifecycle + stats refresh
+    run_simulator: bool = True       # moves the demo trekkers; turn off when real devices send data
+    engine_interval_s: float = 10
+    simulator_interval_s: float = 5
+    # Risk thresholds
+    overdue_buffer_min: int = 30     # grace period after a checkpoint's expected time
+    signal_lost_min: int = 30        # no GPS ping for this long -> signal lost
+    off_route_warn_m: int = 300
+    off_route_alert_m: int = 800
+
 
 @lru_cache
 def get_settings() -> Settings:

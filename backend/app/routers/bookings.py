@@ -7,7 +7,8 @@ from pydantic import BaseModel, Field
 from ..db import system_tx, tx
 from ..security import Trekker, User
 from ..services import telemetry
-from ..services.timeline import add_event, user_actor
+from ..services.incident_ops import open_sos
+from ..services.timeline import user_actor
 
 router = APIRouter(prefix="/api/bookings", tags=["bookings"])
 
@@ -80,18 +81,9 @@ def sos(booking_id: int, body: SosIn, user: User):
         b = _visible_booking(conn, booking_id)
         if user.role not in ("trekker", "guide") or b["batch_status"] != "ongoing":
             raise HTTPException(409, "SOS is available while the trek is in progress")
-    # live status is system-owned; read it with the system role
+    # live status is system-owned, so the SOS itself runs with the system role
     with system_tx() as conn:
-        st = conn.execute("SELECT last_lat, last_lng, risk_score FROM trekker_status WHERE booking_id = %s",
-                          (booking_id,)).fetchone()
-        lat = body.lat if body.lat is not None else st["last_lat"]
-        lng = body.lng if body.lng is not None else st["last_lng"]
-        incident_id = conn.execute(
-            "SELECT open_incident(%s, 'sos', 'critical', %s, %s::smallint, %s, %s, %s) AS id",
-            (booking_id, body.message, max(st["risk_score"], 90), lat, lng, user.id)).fetchone()["id"]
-        conn.execute("UPDATE trekker_status SET risk_score = GREATEST(risk_score, 90), "
-                     "risk_reasons = array_append(risk_reasons, 'SOS pressed') WHERE booking_id = %s", (booking_id,))
-    add_event(incident_id, "opened", body.message, user_actor(user), {"lat": lat, "lng": lng})
+        incident_id = open_sos(conn, booking_id, body.message, user.id, user_actor(user), body.lat, body.lng)
     return {"incident_id": incident_id}
 
 
