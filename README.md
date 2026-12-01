@@ -40,10 +40,10 @@ scripts/             Setup / reset helpers
 - [x] Part 3 — MongoDB setup + seed data
 - [x] Part 4 — Backend API
 - [x] Part 5 — Risk engine, simulator, real-time alerts
-- [ ] Part 6 — Frontend
+- [x] Part 6 — Frontend
 - [ ] Part 7 — Docs, DB Lab, report
 
-## Quick start (so far)
+## Quick start
 
 Requirements: PostgreSQL 15+, MongoDB 7+, Python 3.12, Node 20+, [uv](https://docs.astral.sh/uv/).
 
@@ -61,15 +61,37 @@ The seed creates 7 real treks, 9 rescue teams, ~150 users, 6 months of history
 batches, 60 trail reports and ~20,000 GPS/vitals readings. MongoDB design:
 [`docs/MONGODB_DESIGN.md`](docs/MONGODB_DESIGN.md).
 
-## Running the API
+## Running the website
+
+Two terminals:
 
 ```bash
+# 1. API (FastAPI) on http://localhost:8000
 cd backend
-cp .env.example .env                     # optional: defaults work locally
-.venv/bin/uvicorn app.main:app --reload  # http://localhost:8000/docs
+.venv/bin/uvicorn app.main:app --port 8000 --timeout-graceful-shutdown 3
+
+# 2. Website (React + Vite) on http://localhost:5173
+cd frontend
+npm install          # first time only
+npm run dev
 ```
 
-Endpoints and design: [`docs/API.md`](docs/API.md).
+If those ports are taken, pick others, e.g.
+`uvicorn ... --port 8010` and `TG_API_URL=http://localhost:8010 npx vite --port 5180`.
+(`--timeout-graceful-shutdown 3` makes restarts quick even while browsers hold
+the live-event stream open.)
+
+Open the site and use the demo buttons on the login page:
+
+| Role | Login | Start at |
+|---|---|---|
+| Trekker | `trekker@trailguard.test` | My trek: live map, check-in, SOS |
+| Guide | `guide@trailguard.test` | My batches: live roster |
+| Rescuer | `rescue@trailguard.test` | Missions |
+| Admin | `admin@trailguard.test` | Control room, incidents, analytics |
+
+Password for all: `Trail@123`. API docs: http://localhost:8000/docs ·
+endpoint list: [`docs/API.md`](docs/API.md).
 
 Starting the API also starts the **simulator** (moves the 36 demo trekkers),
 the **risk engine** (scores everyone every 10 s and opens incidents) and the

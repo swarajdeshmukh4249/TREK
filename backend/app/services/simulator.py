@@ -3,6 +3,7 @@ streams GPS + vitals through the same ingest path a phone/wearable would
 use, checks people in automatically at checkpoints, and lets the control
 room inject scenarios (off route, falling SpO2, lost signal, injury, SOS)."""
 import logging
+import math
 import random
 import threading
 from dataclasses import dataclass, field
@@ -70,7 +71,8 @@ class Simulator:
                           a.last_checkin_at, a.has_medical_flags,
                           (SELECT array_agg(c.checkpoint_id) FROM checkins c WHERE c.booking_id = a.booking_id)
                               AS checked
-                   FROM v_active_trekkers a""").fetchall()
+                   FROM v_active_trekkers a
+                   ORDER BY a.booking_id  -- same lock order as the risk engine (no deadlocks)""").fetchall()
             if not rows:
                 self.state.clear()
                 return 0
@@ -139,12 +141,13 @@ class Simulator:
             lat, lng = offset_point(lat, lng, heading + 90, drift)
 
         spo2 = expected_spo2(alt) - (2 if r["has_medical_flags"] else 0) + st.rng.randint(-1, 1)
-        heart = st.rng.randint(88, 122)
+        # smooth, realistic heart rate: slow wave + small jitter (not a new random value every tick)
+        heart = round(104 + 12 * math.sin(elapsed / 9 + st.booking_id) + st.rng.uniform(-2, 2))
         if st.scenario == "low_spo2":
             spo2 = max(78, spo2 - int(since / 3))        # falls ~1 point every 3 s
             heart = min(165, 120 + int(since / 2))
         if st.scenario == "stopped":
-            heart = st.rng.randint(100, 135)
+            heart = round(118 + 6 * math.sin(elapsed / 3) + st.rng.uniform(-2, 2))
 
         telemetry.ingest(conn, dict(r), lat + st.rng.uniform(-0.00015, 0.00015),
                          lng + st.rng.uniform(-0.00015, 0.00015), round(alt),

@@ -53,13 +53,19 @@ END $$;
 
 CREATE FUNCTION authenticate_user(p_email text, p_password text)
 RETURNS TABLE (user_id bigint, full_name varchar, email varchar, role user_role)
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
-    SELECT u.user_id, u.full_name, u.email::varchar, u.role
-    FROM users u
-    WHERE lower(u.email) = lower(trim(p_email))
-      AND u.is_active
-      AND u.password_hash = crypt(p_password, u.password_hash)
-$$;
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+    u users%ROWTYPE;
+BEGIN
+    -- Look the user up by e-mail FIRST (unique expression index), then run the
+    -- deliberately slow bcrypt check exactly once. Written as one WHERE clause,
+    -- the planner may run crypt() on every row before filtering by e-mail,
+    -- which turned a login into a ~8 s full scan.
+    SELECT * INTO u FROM users WHERE lower(users.email) = lower(trim(p_email)) AND is_active;
+    IF FOUND AND u.password_hash = crypt(p_password, u.password_hash) THEN
+        RETURN QUERY SELECT u.user_id, u.full_name, u.email::varchar, u.role;
+    END IF;
+END $$;
 
 CREATE FUNCTION change_password(p_user_id bigint, p_old text, p_new text)
 RETURNS boolean

@@ -23,6 +23,9 @@ SELECT a.booking_id, a.trekker_id, a.batch_id, a.trek_id, a.full_name, a.last_la
                AND i.status NOT IN ('resolved', 'false_alarm')) AS sos_open
 FROM v_active_trekkers a
 LEFT JOIN v_checkpoint_schedule nxt ON nxt.trek_id = a.trek_id AND nxt.seq_no = a.current_seq + 1
+-- Fixed lock order: the simulator updates trekker_status in the same booking_id order,
+-- so the two workers can never deadlock on each other's rows.
+ORDER BY a.booking_id
 """
 
 
