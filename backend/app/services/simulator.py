@@ -71,7 +71,8 @@ class Simulator:
                           a.last_checkin_at, a.has_medical_flags,
                           (SELECT array_agg(c.checkpoint_id) FROM checkins c WHERE c.booking_id = a.booking_id)
                               AS checked
-                   FROM v_active_trekkers a""").fetchall()
+                   FROM v_active_trekkers a
+                   ORDER BY a.booking_id  -- same lock order as the risk engine (no deadlocks)""").fetchall()
             if not rows:
                 self.state.clear()
                 return 0

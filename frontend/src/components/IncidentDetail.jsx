@@ -110,15 +110,15 @@ export default function IncidentDetail({ id, compact = false }) {
           {isAdmin && (
             <>
               <p className="text-sm font-bold">Nearest available teams <span className="font-normal text-slate-400">(MongoDB $geoNear{sqlNearest ? `, SQL check: ${sqlNearest.name}` : ''})</span></p>
-              <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                {teams.map((tm, i) => (
+              <div className={`mt-2 grid gap-2 ${compact ? '' : 'sm:grid-cols-2'}`}>
+                {teams.filter((tm) => tm.distance_km <= 300).map((tm, i) => (
                   <motion.div key={tm.team_id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                     className="flex items-center justify-between rounded-xl border border-line px-3 py-2">
                     <div><p className="text-sm font-semibold">{tm.name}</p><p className="text-xs text-slate-500">{tm.distance_km} km · ETA {tm.eta_minutes} min · {tm.specialization}</p></div>
                     <button disabled={busy} onClick={() => dispatch(tm)} className="btn-primary px-3 py-1.5 text-xs"><Send size={12} /> Dispatch</button>
                   </motion.div>
                 ))}
-                {!teams.length && <p className="text-sm text-slate-500">No available teams nearby.</p>}
+                {!teams.some((tm) => tm.distance_km <= 300) && <p className="text-sm text-slate-500">No available team within 300 km. Call the state SDRF.</p>}
               </div>
             </>
           )}

@@ -7,12 +7,17 @@ from psycopg import Connection
 
 from ..db import mongo
 
-WALK_KMPH = 4.0          # rescue team on foot in the mountains
+WALK_KMPH = 4.0          # on foot on a mountain trail
+DRIVE_KMPH = 30.0        # mountain roads, straight-line distance
+LAST_MILE_KM = 6.0       # assume the final stretch from the road head is on foot
 MOBILISE_MINUTES = 20    # time to gear up and leave base
 
 
 def eta_minutes(distance_km: float) -> int:
-    return round(distance_km / WALK_KMPH * 60) + MOBILISE_MINUTES
+    """Drive to the road head, then walk the last few kilometres."""
+    walk = min(distance_km, LAST_MILE_KM)
+    drive = max(0.0, distance_km - LAST_MILE_KM)
+    return round(MOBILISE_MINUTES + drive / DRIVE_KMPH * 60 + walk / WALK_KMPH * 60)
 
 
 def nearest_teams(conn: Connection, lat: float, lng: float, limit: int = 3,

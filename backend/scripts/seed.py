@@ -302,7 +302,8 @@ def seed_history(cur, treks, guides, trekkers, teams, admin, calendar):
         if not false_alarm:
             team, dist = nearest_team(teams, lat, lng)
             assigned = opened + timedelta(minutes=rng.randint(3, 15))
-            eta = round(dist / 4 * 60) + 20  # ~4 km/h on foot + 20 min mobilisation
+            # same rule as the API: 20 min to mobilise, drive at 30 km/h, walk the last 6 km at 4 km/h
+            eta = round(20 + max(0, dist - 6) / 30 * 60 + min(dist, 6) / 4 * 60)
             cur.execute(
                 """INSERT INTO incident_assignments (incident_id, team_id, assigned_by, assigned_at,
                                                      distance_km, eta_minutes)
