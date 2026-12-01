@@ -1,0 +1,52 @@
+# TrailGuard — Intelligent Trekker Safety Management Platform
+
+TrailGuard is a trekking safety platform built on **PostgreSQL** and **MongoDB**.
+Trekkers register their medical details and emergency contacts and check in at
+each checkpoint. Their location and vitals are tracked live, and a risk engine
+flags anyone who is overdue, off route, low on oxygen or inside a weather danger
+zone. The control room then dispatches the nearest rescue team.
+
+> DBMS course project. Full plan and feature list: [`docs/PLAN.md`](docs/PLAN.md)
+
+## Why two databases?
+
+| PostgreSQL (ACID, relational) | MongoDB (high-volume, flexible, geospatial) |
+|---|---|
+| Users, trekker & medical profiles, emergency contacts | Live GPS pings (time-series collection, TTL) |
+| Treks, checkpoints, batches, bookings | Vitals: heart rate, SpO2, altitude |
+| Check-ins (partitioned by month) | Trail condition reports (varying fields) |
+| Incidents, rescue teams, assignments, alerts | Incident timelines, rescue team live locations |
+| Audit log, row-level security | `$geoNear` / `$geoWithin` queries, aggregation pipelines |
+
+Bookings and rescue assignments must never be half-written, so they live in
+PostgreSQL. Telemetry is append-only, very high volume and geospatial, so it
+lives in MongoDB. Both stores share `user_id`, `booking_id` and `incident_id`.
+
+## Repository layout
+
+```
+database/postgres/   SQL: schema, functions, triggers, views, security (run in order)
+database/mongo/      MongoDB collections, validators and indexes
+backend/             FastAPI service (API, risk engine, simulator)
+frontend/            React + Vite web app
+docs/                Plan, ER diagram, normalization, report material
+scripts/             Setup / reset helpers
+```
+
+## Build progress
+
+- [x] Part 1 — Repository scaffold + PostgreSQL schema
+- [ ] Part 2 — SQL logic: functions, triggers, views, security
+- [ ] Part 3 — MongoDB setup + seed data
+- [ ] Part 4 — Backend API
+- [ ] Part 5 — Risk engine, simulator, real-time alerts
+- [ ] Part 6 — Frontend
+- [ ] Part 7 — Docs, DB Lab, report
+
+## Quick start (so far)
+
+Requirements: PostgreSQL 15+, MongoDB 7+, Python 3.12, Node 20+.
+
+```bash
+./scripts/setup_db.sh      # creates the `trailguard` database and applies all SQL
+```
