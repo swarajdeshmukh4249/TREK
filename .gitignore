@@ -21,3 +21,6 @@ dist/
 .idea/
 .vscode/
 *.log
+
+# PyCharm sample file
+/main.py
