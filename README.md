@@ -6,7 +6,19 @@ each checkpoint. Their location and vitals are tracked live, and a risk engine
 flags anyone who is overdue, off route, low on oxygen or inside a weather danger
 zone. The control room then dispatches the nearest rescue team.
 
-> DBMS course project. Full plan and feature list: [`docs/PLAN.md`](docs/PLAN.md)
+> DBMS course project.
+
+## Documentation
+| Document | What's in it |
+|---|---|
+| [`docs/REPORT.md`](docs/REPORT.md) | Full project report: architecture, design, features, security, testing, results |
+| [`docs/ER_DIAGRAM.md`](docs/ER_DIAGRAM.md) · [`docs/NORMALIZATION.md`](docs/NORMALIZATION.md) | ER diagram and normalisation (FDs, 3NF/BCNF decisions) |
+| [`docs/MONGODB_DESIGN.md`](docs/MONGODB_DESIGN.md) | Collections, validators, indexes, example queries |
+| [`docs/RISK_ENGINE.md`](docs/RISK_ENGINE.md) | Risk rules, data flow, real-time alerts, demo scenarios |
+| [`docs/API.md`](docs/API.md) | Every endpoint and the error format |
+| [`docs/VIVA.md`](docs/VIVA.md) | Likely viva questions with answers |
+| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | A 5-minute live demo, step by step |
+| [`docs/PLAN.md`](docs/PLAN.md) | Original plan and build parts |
 
 ## Why two databases?
 
@@ -41,7 +53,7 @@ scripts/             Setup / reset helpers
 - [x] Part 4 — Backend API
 - [x] Part 5 — Risk engine, simulator, real-time alerts
 - [x] Part 6 — Frontend
-- [ ] Part 7 — Docs, DB Lab, report
+- [x] Part 7 — Docs, DB Lab, report
 
 ## Quick start
 
@@ -77,7 +89,7 @@ npm run dev
 ```
 
 If those ports are taken, pick others, e.g.
-`uvicorn ... --port 8010` and `TG_API_URL=http://localhost:8010 npx vite --port 5180`.
+`uvicorn ... --port 8010` and `TG_API_URL=http://127.0.0.1:8010 npx vite --port 5180`.
 (`--timeout-graceful-shutdown 3` makes restarts quick even while browsers hold
 the live-event stream open.)
 
@@ -99,6 +111,20 @@ the **risk engine** (scores everyone every 10 s and opens incidents) and the
 batches are created relative to the time you seed, so run
 `./scripts/reset_all.sh` shortly before a demo. Details:
 [`docs/RISK_ENGINE.md`](docs/RISK_ENGINE.md).
+
+## DB Lab and the concurrency demo
+
+- **DB Lab** (log in as admin → *DB Lab*): 23 showcase queries (recursive CTE,
+  window functions, LATERAL, ROLLUP, INTERSECT, partition pruning, partial
+  index, EXCLUDE constraint, earthdistance, materialized view, JSONB, RLS,
+  `$geoNear`, `$geoWithin`, `$bucket`, text search, `$jsonSchema`) with results,
+  timings and execution plans, plus a read-only SQL playground.
+- **Race condition demo**: two trekkers book the last seat at the same instant,
+  first with naive code (oversells) and then with `book_trek()` (`FOR UPDATE`):
+
+```bash
+backend/.venv/bin/python backend/scripts/race_demo.py
+```
 
 ## Testing the database
 

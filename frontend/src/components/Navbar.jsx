@@ -11,7 +11,7 @@ const LINKS = {
   trekker: [['/dashboard', 'My trek'], ['/trips', 'My trips'], ['/profile', 'Safety profile'], ['/treks', 'Treks']],
   guide: [['/guide', 'My batches'], ['/treks', 'Treks']],
   rescuer: [['/rescue', 'Missions'], ['/control', 'Live map']],
-  admin: [['/control', 'Control room'], ['/incidents', 'Incidents'], ['/analytics', 'Analytics'], ['/treks', 'Treks']],
+  admin: [['/control', 'Control room'], ['/incidents', 'Incidents'], ['/analytics', 'Analytics'], ['/lab', 'DB Lab'], ['/treks', 'Treks']],
 }
 
 export default function Navbar() {
