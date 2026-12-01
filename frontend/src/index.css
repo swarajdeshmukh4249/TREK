@@ -142,3 +142,10 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
   box-shadow: 0 0 0 6px rgb(37 99 235 / .25);
 }
 .font-marker { font-family: "Caveat Brush", cursive; letter-spacing: .02em; }
+.tg-incident {
+  width: 30px; height: 30px; border-radius: 9999px; display: grid; place-items: center; color: white;
+  background: #dc2626; font-weight: 800; border: 3px solid white; box-shadow: 0 0 0 6px rgb(220 38 38 / .25);
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(220 38 38 / .45); } 100% { box-shadow: 0 0 0 16px rgb(220 38 38 / 0); } }
+.leaflet-control-attribution { font-size: 10px; border-radius: 8px 0 0 0; }
