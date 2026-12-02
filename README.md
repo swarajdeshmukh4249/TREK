@@ -38,7 +38,7 @@ lives in MongoDB. Both stores share `user_id`, `booking_id` and `incident_id`.
 
 ```
 database/postgres/   SQL: schema, functions, triggers, views, security (run in order)
-database/mongo/      MongoDB collections, validators and indexes
+database/mongo/      MongoDB: 01 collections + validators, 02 indexes, 03 the queries the app runs
 backend/             FastAPI service (API, risk engine, simulator)
 frontend/            React + Vite web app
 docs/                Plan, ER diagram, normalization, report material

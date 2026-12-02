@@ -3,5 +3,5 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 "$ROOT/scripts/setup_db.sh" --reset
-mongosh --quiet "$ROOT/database/mongo/init.js"
+for f in 01_collections 02_indexes; do mongosh --quiet "$ROOT/database/mongo/$f.js"; done
 "$ROOT/backend/.venv/bin/python" "$ROOT/backend/scripts/seed.py"
