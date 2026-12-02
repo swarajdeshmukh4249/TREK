@@ -1,5 +1,29 @@
 # ER Diagram (PostgreSQL)
 
+## Conceptual model (Chen notation)
+
+Entities, relationships with cardinality (1, N, M), total participation
+(double lines), the USER ISA specialisation, the weak entity CHECKPOINT
+(identified by its trek + `seq_no`) and multivalued / derived attributes.
+`CHECKS_IN_AT` and `DISPATCHED_TO` are M:N relationships that become the
+`checkins` and `incident_assignments` tables.
+
+![Chen ER diagram](er/TrailGuard_ER_chen.png)
+
+## Relational schema (crow's-foot notation)
+
+All 19 tables with every column, PK / FK / unique markers and the 23
+core foreign keys. Staff links (`opened_by`, `assigned_by`, `acknowledged_by`,
+`created_by` → `users`) are left out of the picture for readability; they
+are listed in the Mermaid source below.
+
+![Crow's-foot schema](er/TrailGuard_ER_schema.png)
+
+SVG versions: [`er/TrailGuard_ER_chen.svg`](er/TrailGuard_ER_chen.svg),
+[`er/TrailGuard_ER_schema.svg`](er/TrailGuard_ER_schema.svg).
+
+## Mermaid source
+
 GitHub renders this Mermaid diagram automatically.
 
 ```mermaid
